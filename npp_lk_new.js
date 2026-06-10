@@ -1,4 +1,3 @@
-document.addEventListener('DOMContentLoaded', function() {
 var SUPABASE_URL = 'https://xsynpczgrrwmwusijlax.supabase.co';
 var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzeW5wY3pncnJ3bXd1c2lqbGF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0NTAxODUsImV4cCI6MjA4NzAyNjE4NX0.RJS164xDC6wKDzUvFe8Q3tsE-qs7U33RV8pZXHUGM10';
 var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -452,7 +451,7 @@ var FLDR=[
 ];
 var MGR_G=['linear-gradient(135deg,#f7c5d5,#e8b4d0)','linear-gradient(135deg,#fad4b8,#f7c5d5)','linear-gradient(135deg,#c8dcd0,#b8c8e8)','linear-gradient(135deg,#d0c0e8,#c8b8e8)','linear-gradient(135deg,#f7c5d5,#fad4b8)','linear-gradient(135deg,#b8c8e8,#c8dcd0)','linear-gradient(135deg,#e8b4d0,#d0c0e8)','linear-gradient(135deg,#fad4b8,#f8e8c0)','linear-gradient(135deg,#f7c5d5,#e8b4d0)','linear-gradient(135deg,#c8dcd0,#b8c8e8)','linear-gradient(135deg,#d0c0e8,#c8b8e8)','linear-gradient(135deg,#fad4b8,#f7c5d5)','linear-gradient(135deg,#f7c5d5,#e8b4d0)','linear-gradient(135deg,#b8c8e8,#d0c0e8)','linear-gradient(135deg,#b8e0d8,#a8d0e8)'];
 var cfg=null,miI=-1,liI=-1,tkI=-1,ply=false,cDt=new Date(2026,1,1);
-var aud=document.getElementById('npp-aud');
+var aud=null;
 function $r(id){return document.getElementById(id);}
 function setLoading(btnId,spinId,txtId,loading,text){$r(btnId).disabled=loading;$r(spinId).style.display=loading?'block':'none';$r(txtId).textContent=text;}
 function showErr(msg){$r('authErr').textContent=msg;$r('authErr').style.display='block';$r('authOk').style.display='none';}
@@ -507,6 +506,7 @@ clearMsg();
 sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.href}).then(function(res){if(res.error)showErr(res.error.message);else showOk('Письмо для сброса пароля отправлено на '+email);});
 }
 function nppEnter(profile,ti){
+if(!aud)aud=document.getElementById('npp-aud');
 cfg={mx:ti.mx,mn:ti.mn,lb:profile.tariff_label||profile.tariff,tx:ti.tx,end:ti.end||null,kpk_link:profile.kpk_link||'',preweek:!!profile.preweek,modules_unlocked:profile.modules_unlocked??null};
 var pwNavBtn=document.querySelector('.ni-preweek');
 if(pwNavBtn&&pwNavBtn.parentElement){pwNavBtn.parentElement.style.display=cfg.preweek?'':'none';}
@@ -1036,4 +1036,3 @@ function nppBHomework(){
   el.innerHTML=html;
 }
 window.nppBHomework=nppBHomework;
-});
