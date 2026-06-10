@@ -1,3 +1,4 @@
+document.addEventListener('DOMContentLoaded', function() {
 var SUPABASE_URL = 'https://xsynpczgrrwmwusijlax.supabase.co';
 var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzeW5wY3pncnJ3bXd1c2lqbGF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0NTAxODUsImV4cCI6MjA4NzAyNjE4NX0.RJS164xDC6wKDzUvFe8Q3tsE-qs7U33RV8pZXHUGM10';
 var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -1035,3 +1036,4 @@ function nppBHomework(){
   el.innerHTML=html;
 }
 window.nppBHomework=nppBHomework;
+});
