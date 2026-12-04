@@ -25,8 +25,12 @@ var MOD_DATES=[
   new Date('2026-06-08T09:00:00Z'),new Date('2026-06-15T09:00:00Z'),new Date('2026-06-22T09:00:00Z'),
   new Date('2026-06-29T09:00:00Z'),new Date('2026-07-06T09:00:00Z'),new Date('2026-07-13T09:00:00Z')
 ];
-function nppIsModOpen(n){if(cfg&&cfg.modules_unlocked!=null&&n<=cfg.modules_unlocked)return true;return new Date()>=MOD_DATES[n-1];}
-function nppModDate(n){var d=MOD_DATES[n-1],ms=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];return d.getUTCDate()+' '+ms[d.getUTCMonth()];}
+function nppModReleaseDate(n){
+if(cfg&&cfg.individual_start_date&&Number(cfg.individual_interval_days)>0){var start=new Date(cfg.individual_start_date+'T09:00:00Z');return new Date(start.getTime()+(n-1)*Number(cfg.individual_interval_days)*86400000);}
+return MOD_DATES[n-1];
+}
+function nppIsModOpen(n){if(cfg&&cfg.modules_unlocked!=null&&n<=cfg.modules_unlocked)return true;return new Date()>=nppModReleaseDate(n);}
+function nppModDate(n){var d=nppModReleaseDate(n),ms=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];return d.getUTCDate()+' '+ms[d.getUTCMonth()];}
 function nppCheckAccess(tariff){return ['start','profi','max','vip'].indexOf(tariff)>=0;}
 function nppGetAccessEnd(tariff){return null;}
 function nppShowExpired(label,date){document.getElementById('AP').style.display='none';document.getElementById('AUTH').style.display='flex';var e=document.getElementById('authErr');e.textContent='Доступ по тарифу «'+label+'» завершён. Обратитесь в поддержку.';e.style.display='block';}
@@ -517,7 +521,7 @@ sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.href}).then(func
 }
 function nppEnter(profile,ti){
 if(!aud)aud=document.getElementById('npp-aud');
-cfg={mx:ti.mx,mn:ti.mn,lb:profile.tariff_label||profile.tariff,tx:ti.tx,end:ti.end||null,kpk_link:profile.kpk_link||'',preweek:!!profile.preweek,modules_unlocked:profile.modules_unlocked??null};
+var hasIndividualPlan=!!(profile.individual_start_date&&Number(profile.individual_interval_days)>0);cfg={mx:hasIndividualPlan?MODS.length:ti.mx,mn:ti.mn,lb:profile.tariff_label||profile.tariff,tx:hasIndividualPlan?'Модули открываются по одному в неделю.':ti.tx,end:profile.individual_access_end||ti.end||null,kpk_link:profile.kpk_link||'',preweek:!!profile.preweek,modules_unlocked:profile.modules_unlocked??null,individual_start_date:profile.individual_start_date||null,individual_interval_days:profile.individual_interval_days||null};
 var pwNavBtn=document.querySelector('.ni-preweek');
 if(pwNavBtn&&pwNavBtn.parentElement){pwNavBtn.parentElement.style.display=cfg.preweek?'':'none';}
 if(profile.progress){try{var pp=JSON.parse(profile.progress);if(Array.isArray(pp)&&pp.length===DONE.length){for(var _i=0;_i<pp.length;_i++){if(pp[_i]>DONE[_i])DONE[_i]=pp[_i];}}}catch(e){}}
